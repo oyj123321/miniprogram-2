@@ -1,0 +1,27 @@
+<!--index.wxml-->
+<view class="page-body">
+  <view class="section">
+    <view class="section-title">投篮测评</view>
+    <view class="section-desc">上传投篮视频，系统将进行动作阶段评分</view>
+    <view
+      class="btn-upload {{uploading ? 'btn-disabled' : ''}}"
+      bindtap="onChooseVideo"
+      hover-class="btn-hover"
+    >{{uploading ? '评分中，请稍候…' : '选择并上传视频'}}</view>
+  </view>
+
+  <view class="result" wx:if="{{showResult}}">
+    <view class="result-title">测评结果</view>
+    <view class="total-score">总分：{{totalScore}} 分</view>
+    <view class="stages">
+      <view class="stage-item" wx:for="{{stages}}" wx:key="name">
+        <text class="stage-name">{{item.name}}</text>
+        <text class="stage-score">{{item.score}} 分</text>
+        <text class="stage-weight">权重 {{item.weightText}}</text>
+      </view>
+    </view>
+    <view class="result-tip" wx:if="{{resultMsg}}">{{resultMsg}}</view>
+  </view>
+
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+</view>
